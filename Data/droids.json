@@ -1,0 +1,36 @@
+import droidsData from '../data/droids.json';
+
+// Colores según la rareza del juego
+const coloresRareza = {
+  Comun: "border-gray-500 bg-gray-800",
+  Raro: "border-blue-500 bg-blue-900/20",
+  Épico: "border-purple-500 bg-purple-900/20",
+  Legendario: "border-orange-500 bg-orange-900/20",
+  Mitico: "border-yellow-500 bg-yellow-900/20"
+};
+
+export default function Home() {
+  return (
+    <main className="min-h-screen bg-[#0f1115] text-white p-6 font-sans">
+      <header className="text-center mb-10">
+        <h1 className="text-4xl font-extrabold uppercase tracking-widest text-white">Droid Tracker</h1>
+        <p className="text-gray-400 mt-2">Marca tus droids obtenidos</p>
+      </header>
+      
+      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+        {droidsData.map((droid) => (
+          <div key={droid.id} className={`p-4 rounded-lg border-2 ${coloresRareza[droid.rareza] || 'border-gray-700'} hover:scale-105 transition-all shadow-xl cursor-pointer`}>
+            <div className="h-20 bg-black/30 rounded mb-3 flex items-center justify-center text-xs text-gray-500 italic">
+              Imagen aquí
+            </div>
+            <h2 className="font-bold text-sm uppercase">{droid.nombre}</h2>
+            <div className="flex justify-between items-center mt-2">
+              <span className="text-[10px] font-bold text-gray-300">{droid.rareza}</span>
+              <span className="text-[10px] text-blue-400">{droid.tier}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </main>
+  );
+} 
